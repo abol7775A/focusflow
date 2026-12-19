@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="dashboard">
+
+    <header class="header">
+        <div>
+            <span class="tag">PRODUCTIVITY SPACE</span>
+            <h1>FocusFlow</h1>
+            <p>امروز روی چه چیزی تمرکز می‌کنی؟</p>
+        </div>
+        <div class="avatar">F</div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <span>فضای تمرکز تو</span>
+            <h2>قدم‌های کوچک، نتیجه‌های بزرگ.</h2>
+            <p>کارهایت را مرتب کن و با تمرکز پیش برو.</p>
+        </div>
+        <div class="hero-icon">✦</div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>همه کارها</span>
+            <strong>{{ total }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>انجام‌شده</span>
+            <strong>{{ completed }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>باقی‌مانده</span>
+            <strong>{{ total - completed }}</strong>
+        </div>
+    </section>
+
+    <section class="tasks">
+        <div class="section-title">
+            <h2>لیست کارها</h2>
+            <span>{{ total }} Tasks</span>
+        </div>
+
+        <form action="/add" method="POST" class="add-form">
+            <input
+                type="text"
+                name="title"
+                placeholder="کار جدیدت را بنویس..."
+                required
+            >
+            <button type="submit">+ افزودن</button>
+        </form>
+
+        <div class="task-list">
+            {% for task in tasks %}
+            <div class="task-item">
+
+                <a class="check {% if task.done %}checked{% endif %}"
+                   href="/complete/{{ loop.index0 }}">
+                    {% if task.done %}✓{% endif %}
+                </a>
+
+                <span class="{% if task.done %}finished{% endif %}">
+                    {{ task.title }}
+                </span>
+
+                <a class="delete"
+                   href="/delete/{{ loop.index0 }}">×</a>
+            </div>
+
+            {% else %}
+            <p class="empty">هنوز کاری اضافه نکرده‌ای.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer>Designed with CSS & Python</footer>
+
+</main>
+
+</body>
+</html>
